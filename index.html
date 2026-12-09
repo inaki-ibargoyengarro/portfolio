@@ -513,6 +513,21 @@
     .exp-card.compact .exp-media img{height:220px;}
     .media-play{width:50px; height:50px;}
   }
+  /* ---------- SLIDER People Hub ---------- */
+  .proj-media.slider img.ph-slide{
+    position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:contain;
+    opacity:0; transition:opacity .9s ease, transform .6s cubic-bezier(.16,.84,.44,1);
+  }
+  .proj-media.slider img.ph-slide.is-active{opacity:1;}
+  .slider-dots{
+    position:absolute; z-index:2; left:50%; bottom:14px; transform:translateX(-50%);
+    display:flex; gap:8px; padding:6px 10px; border-radius:20px; background:rgba(0,0,0,.35);
+  }
+  .slider-dots button{
+    width:7px; height:7px; padding:0; border:0; border-radius:50%; cursor:pointer;
+    background:rgba(255,255,255,.55); transition:width .3s, background .3s, border-radius .3s;
+  }
+  .slider-dots button.is-active{width:20px; border-radius:4px; background:#fff;}
 </style>
 </head>
 <body>
@@ -798,6 +813,36 @@
     </div>
 
     <div class="proj">
+      <div class="proj-media slider" id="phSlider">
+        <img loading="lazy" class="ph-slide is-active" src="https://raw.githubusercontent.com/inaki-ibargoyengarro/portfolio/refs/heads/main/slide1-ph.png" alt="People Hub — pantalla 1 de 4">
+        <img loading="lazy" class="ph-slide" src="https://raw.githubusercontent.com/inaki-ibargoyengarro/portfolio/refs/heads/main/slide2-ph.png" alt="People Hub — pantalla 2 de 4">
+        <img loading="lazy" class="ph-slide" src="https://raw.githubusercontent.com/inaki-ibargoyengarro/portfolio/refs/heads/main/slide3-ph.png" alt="People Hub — pantalla 3 de 4">
+        <img loading="lazy" class="ph-slide" src="https://raw.githubusercontent.com/inaki-ibargoyengarro/portfolio/refs/heads/main/slide4-ph.png" alt="People Hub — pantalla 4 de 4">
+        <span class="tag">Apps Script · Google Sheets · Slack</span>
+        <div class="slider-dots">
+          <button type="button" class="is-active" aria-label="Imagen 1"></button>
+          <button type="button" class="" aria-label="Imagen 2"></button>
+          <button type="button" class="" aria-label="Imagen 3"></button>
+          <button type="button" class="" aria-label="Imagen 4"></button>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="brand"><img loading="lazy" class="brand-logo" src="https://raw.githubusercontent.com/inaki-ibargoyengarro/portfolio/refs/heads/main/logo-glofy-negro.png" alt="Glofy"><span>Glofy</span></div>
+        <h3>People Hub</h3>
+        <h4 class="i18n" data-es="Problema" data-en="Problem">Problema</h4>
+        <p class="plain i18n" data-es="Nadie en el equipo podía consultar sus días disponibles sin preguntar. Las licencias y vacaciones se gestionaban en una planilla manual: People recalculaba cada saldo a mano y las solicitudes llegaban por distintos canales." data-en="No one on the team could check their available days without asking. Leave and vacations were tracked in a manual spreadsheet: People recalculated every balance by hand and requests came in through different channels.">Nadie en el equipo podía consultar sus días disponibles sin preguntar. Las licencias y vacaciones se gestionaban en una planilla manual: People recalculaba cada saldo a mano y las solicitudes llegaban por distintos canales.</p>
+        <h4 class="i18n" data-es="Solución" data-en="Solution">Solución</h4>
+        <p class="plain i18n" data-es="Diseñé y desarrollé un sistema interno de gestión de licencias: un portal para el equipo, un panel de administración para People y avisos automáticos por Slack y mail. Aplica las reglas del manual de licencias de la empresa (topes, elegibilidad y saldos) y funciona sobre Google Workspace, sin costo de licencias adicional." data-en="I designed and built an internal leave management system: a portal for the team, an admin panel for People and automatic Slack and email notifications. It applies the company's leave policy rules (caps, eligibility and balances) and runs on Google Workspace, with no extra licensing costs.">Diseñé y desarrollé un sistema interno de gestión de licencias: un portal para el equipo, un panel de administración para People y avisos automáticos por Slack y mail. Aplica las reglas del manual de licencias de la empresa (topes, elegibilidad y saldos) y funciona sobre Google Workspace, sin costo de licencias adicional.</p>
+        <h4 class="i18n" data-es="Resultados" data-en="Results">Resultados</h4>
+        <ul>
+          <li class="i18n" data-es="Reemplacé la planilla manual por una fuente única de datos, auditable por People en cualquier momento." data-en="Replaced the manual spreadsheet with a single source of truth that People can audit at any time.">Reemplacé la planilla manual por una fuente única de datos, auditable por People en cualquier momento.</li>
+          <li class="i18n" data-es="Automaticé el cálculo de saldos y la validación de topes, eliminando los errores de la carga manual." data-en="Automated balance calculations and cap validation, removing manual-entry errors.">Automaticé el cálculo de saldos y la validación de topes, eliminando los errores de la carga manual.</li>
+          <li class="i18n" data-es="Unifiqué las solicitudes en un solo canal, con aviso inmediato a People y respuesta por mail a cada persona." data-en="Unified requests into a single channel, with instant alerts to People and email replies to each person.">Unifiqué las solicitudes en un solo canal, con aviso inmediato a People y respuesta por mail a cada persona.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="proj">
       <div class="proj-media">
         <img loading="lazy" src="https://raw.githubusercontent.com/inaki-ibargoyengarro/portfolio/refs/heads/main/CV-generator.png" alt="CV Generator ATS Optimized">
         <span class="tag">HTML · CSS · LLMs</span>
@@ -1005,6 +1050,32 @@
     lb.addEventListener('click', e=>{ if(e.target === lb) close(); });
     document.getElementById('lbClose').addEventListener('click', close);
     document.addEventListener('keydown', e=>{ if(e.key==='Escape' && lb.classList.contains('open')) close(); });
+  })();
+</script>
+
+<script>
+  // ---- People Hub slider ----
+  (function(){
+    const box = document.getElementById('phSlider'); if(!box) return;
+    const slides = [...box.querySelectorAll('.ph-slide')];
+    const dots = [...box.querySelectorAll('.slider-dots button')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = null;
+    const syncBg = ()=> box.style.setProperty('--bg-img', `url("${slides[i].currentSrc || slides[i].src}")`);
+    slides.forEach(img=>{ img.loading = 'eager'; img.addEventListener('load', syncBg); });
+    function go(n){
+      slides[i].classList.remove('is-active'); dots[i].classList.remove('is-active');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); dots[i].classList.add('is-active');
+      box.style.setProperty('--bg-img', `url("${slides[i].currentSrc || slides[i].src}")`);
+    }
+    function start(){ if(!reduce && !timer) timer = setInterval(()=>go(i+1), 4000); }
+    function stop(){ clearInterval(timer); timer = null; }
+    dots.forEach((d,n)=>d.addEventListener('click', e=>{ e.stopPropagation(); go(n); stop(); start(); }));
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+    document.addEventListener('visibilitychange', ()=> document.hidden ? stop() : start());
+    go(0); start();
   })();
 </script>
 
