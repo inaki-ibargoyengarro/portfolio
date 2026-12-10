@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b0d">
+<title>ABER · Propuesta de comunicación</title>
+<meta name="description" content="Así se vería la nueva comunicación de ABER: Instagram, página de enlaces y dos páginas web.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0d'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23d6261d'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin-ext-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+
+:root {
+  --negro: #0b0b0d; --tinta: #15161a; --grafito: #1f2026; --gris: #5d6068; --gris-cl: #8b8e97; --niebla: #c9cbd1; --linea: #dcdad3;
+  --papel: #f4f3ef; --blanco: #ffffff;
+  --azul: #1f3f9c; --rojo: #d6261d; --rojo-osc: #b51f17; --wa: #1f8a4c;
+  --crema: #f4efe6; --lino: #e8e0d1; --sl-tinta: #1d1a16; --sepia: #6e5b44; --oro: #a5844f; --oro-cl: #d9c39a;
+  --f: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-salon: "Cormorant Garamond", Garamond, Georgia, serif;
+  --gut: clamp(16px, 4vw, 56px);
+  --max: 1180px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papel); color: var(--negro); font-family: var(--f); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; display: block; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+.ico { width: 1.15em; height: 1.15em; flex: none; }
+.tt { font-weight: 800; font-stretch: 70%; text-transform: uppercase; line-height: .95; letter-spacing: -.005em; }
+
+/* ------------------------------------------------------------ Barra */
+.bar { position: sticky; top: 0; z-index: 40; background: var(--negro); color: #fff; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; }
+.bar__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.bar__brand img { height: 32px; width: auto; }
+.bar__brand span { font-size: 14px; line-height: 1.2; color: #c9cbd1; border-left: 1px solid #3a3d45; padding-left: 12px; white-space: nowrap; }
+.bar__nav { display: flex; gap: 4px; }
+.bar__nav a { text-decoration: none; font-size: 15px; font-weight: 600; color: #c9cbd1; padding: 8px 12px; white-space: nowrap; }
+.bar__nav a:hover { color: #fff; }
+.bar__nav a.is-on { color: #fff; box-shadow: inset 0 -3px 0 var(--rojo); }
+.bar__nav b { color: var(--rojo); margin-right: 6px; }
+.bar__prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--rojo); }
+@media (max-width: 1020px) { .bar__nav { display: none; } }
+@media (max-width: 380px) { .bar__brand span { display: none; } }
+
+/* ------------------------------------------------------------ Portada */
+.hero { background: var(--negro); color: #fff; padding: clamp(40px, 7vw, 88px) 0 clamp(40px, 6vw, 72px); }
+.kick { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #c9cbd1; }
+.kick::before { content: ""; width: 28px; height: 4px; background: var(--rojo); }
+.hero h1 { font-size: clamp(44px, 7vw, 96px); margin-top: 18px; max-width: 15ch; }
+.hero h1 em { font-style: normal; color: var(--rojo); }
+.hero__lead { font-size: clamp(19px, 2vw, 23px); line-height: 1.45; color: #e4e5e9; margin-top: 22px; max-width: 40ch; }
+.idx { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: clamp(32px, 5vw, 56px); }
+.idx a { display: flex; flex-direction: column; text-decoration: none; background: var(--grafito); border: 1px solid #2c2e35; border-radius: 10px; overflow: hidden; transition: transform .2s, border-color .2s; }
+.idx a:hover { transform: translateY(-3px); border-color: #4a4d55; }
+.idx__img { aspect-ratio: 4 / 3; overflow: hidden; background: #2a2c33; }
+.idx__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.idx__t { padding: 14px 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; }
+.idx__n { grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--rojo); color: #fff; font-weight: 800; font-size: 17px; }
+.idx__t b { font-size: 19px; line-height: 1.15; }
+.idx__t span:last-child { font-size: 15px; color: #a9acb4; line-height: 1.3; }
+@media (max-width: 1020px) { .idx { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) {
+  .idx { grid-template-columns: 1fr; gap: 10px; }
+  .idx a { flex-direction: row; }
+  .idx__img { width: 34%; aspect-ratio: auto; flex: none; }
+  .idx__t { align-content: center; padding: 14px; }
+}
+
+/* ------------------------------------------------------------ Secciones */
+.sec { padding: clamp(60px, 8vw, 108px) 0; border-top: 1px solid var(--linea); }
+.sec--blanco { background: #fff; }
+.sec--negro { background: var(--tinta); color: #fff; border-top: 0; }
+.head { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: start; margin-bottom: clamp(18px, 3vw, 28px); }
+.head__n { grid-row: span 2; display: grid; place-items: center; width: clamp(52px, 6vw, 68px); height: clamp(52px, 6vw, 68px); border-radius: 50%; background: var(--rojo); color: #fff; font-weight: 800; font-size: clamp(24px, 3vw, 32px); }
+.head__k { font-size: 15px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); align-self: end; }
+.sec--negro .head__k { color: #a9acb4; }
+.head h2 { font-size: clamp(36px, 5.4vw, 68px); }
+.lead { font-size: clamp(19px, 2vw, 23px); line-height: 1.5; max-width: 48ch; margin-bottom: clamp(30px, 4vw, 48px); }
+.sec--negro .lead { color: #e4e5e9; }
+.sub { font-size: clamp(26px, 3vw, 34px); font-weight: 800; font-stretch: 70%; text-transform: uppercase; line-height: 1; margin: clamp(56px, 7vw, 88px) 0 8px; }
+.sub-p { color: var(--gris); font-size: 18px; margin-bottom: 24px; max-width: 52ch; }
+.sec--negro .sub-p { color: #c9cbd1; }
+@media (max-width: 560px) { .head { grid-template-columns: 1fr; } .head__n { grid-row: auto; margin-bottom: 6px; } }
+
+.next { display: flex; justify-content: center; margin-top: clamp(40px, 5vw, 60px); }
+.next a { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 24px; border-radius: 40px; border: 2px solid currentColor; text-decoration: none; font-weight: 700; font-size: 17px; }
+.next a:hover { background: var(--negro); color: #fff; border-color: var(--negro); }
+.sec--negro .next a:hover { background: #fff; color: var(--negro); border-color: #fff; }
+
+/* Imágenes ampliables */
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
+
+/* ------------------------------------------------------------ Teléfono (marco) */
+.phone { width: 100%; max-width: 320px; margin: 0 auto; background: #000; border-radius: 46px; padding: 10px; box-shadow: 0 0 0 1.5px #3a3d45, 0 40px 70px -36px rgba(0,0,0,.6); }
+.phone__scr { position: relative; container-type: inline-size; aspect-ratio: 9 / 19; overflow: hidden; border-radius: 36px; background: #fff; }
+.phone__scr > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.phone__scr--shot { display: block; aspect-ratio: 720 / 1226; }
+.phone__isla { position: absolute; top: 2.6cqw; left: 50%; transform: translateX(-50%); width: 30cqw; height: 8.4cqw; background: #000; border-radius: 6cqw; z-index: 5; }
+
+/* Perfil de Instagram dibujado */
+.ig { font-family: -apple-system, "Segoe UI", Roboto, var(--f); color: #111; font-size: 3.9cqw; line-height: 1.35; padding-top: 13cqw; height: 100%; }
+.ig__bar { display: flex; align-items: center; justify-content: center; gap: 1.5cqw; font-weight: 700; font-size: 5cqw; padding: 0 4cqw 3cqw; }
+.ig__top { display: flex; align-items: center; gap: 5cqw; padding: 0 4cqw; }
+.ig__av { width: 22cqw; height: 22cqw; border-radius: 50%; padding: .9cqw; background: conic-gradient(from 200deg, #d6261d, #1f3f9c, #d6261d); flex: none; }
+.ig__av img { width: 100%; height: 100%; border-radius: 50%; border: .9cqw solid #fff; object-fit: cover; }
+.ig__stats { display: flex; justify-content: space-around; flex: 1; text-align: center; font-size: 3.4cqw; color: #333; }
+.ig__stats b { display: block; font-size: 4.6cqw; color: #111; }
+.ig__bio { padding: 2.6cqw 4cqw 0; }
+.ig__bio b { display: block; font-size: 3.9cqw; }
+.ig__bio span { display: block; color: #333; }
+.ig__bio a { display: block; color: #00376b; font-weight: 600; text-decoration: none; }
+.ig__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8cqw; padding: 3cqw 4cqw 0; }
+.ig__btns span { display: grid; place-items: center; height: 8.4cqw; border-radius: 2.4cqw; background: #efefef; font-weight: 600; font-size: 3.6cqw; }
+.ig__btns span:first-child { background: #0095f6; color: #fff; }
+.ig__hl { display: flex; gap: 3.4cqw; padding: 4cqw 4cqw 3cqw; overflow: hidden; }
+.ig__hl i span.c { background: conic-gradient(from 30deg, var(--azul), var(--rojo), var(--azul)); }
+.ig__hl div { width: 15.4cqw; text-align: center; font-size: 2.9cqw; color: #222; flex: none; }
+.ig__hl i { display: grid; place-items: center; width: 15.4cqw; height: 15.4cqw; border-radius: 50%; border: .5cqw solid #ccc; padding: .8cqw; margin-bottom: 1cqw; }
+.ig__hl i span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--negro); color: #fff; }
+.ig__hl i span.r { background: var(--rojo); } .ig__hl i span.a { background: var(--azul); }
+.ig__hl svg { width: 6.4cqw; height: 6.4cqw; }
+.ig__tabs { display: flex; justify-content: space-around; border-top: .3cqw solid #dbdbdb; padding: 2.4cqw 0; color: #111; }
+.ig__tabs svg { width: 5.6cqw; height: 5.6cqw; }
+.ig__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5cqw; }
+.ig__grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* Página de enlaces dibujada */
+.lk { height: 100%; background: var(--negro); color: #fff; padding: 15cqw 6cqw 6cqw; font-size: 3.9cqw; line-height: 1.35; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lk__av { width: 24cqw; height: 24cqw; border-radius: 50%; overflow: hidden; border: .7cqw solid #2c2e35; }
+.lk__av img { width: 100%; height: 100%; object-fit: cover; }
+.lk h3 { font-weight: 800; font-stretch: 70%; text-transform: uppercase; font-size: 8cqw; line-height: 1; margin-top: 3.4cqw; }
+.lk > p { color: #a9acb4; font-size: 3.3cqw; margin-top: 1.4cqw; }
+.lk__info { width: 100%; margin-top: 4.4cqw; padding: 3cqw 3.6cqw; border-radius: 3cqw; border: .3cqw solid #2c2e35; text-align: left; display: grid; gap: 1.6cqw; font-size: 3.4cqw; color: #e4e5e9; }
+.lk__info div { display: flex; gap: 2.4cqw; align-items: flex-start; }
+.lk__info svg { width: 4.2cqw; height: 4.2cqw; flex: none; margin-top: .3cqw; color: var(--rojo); }
+.lk__info i { font-style: normal; color: #f0c766; }
+.lk__list { width: 100%; display: grid; gap: 2.6cqw; margin-top: 5cqw; }
+.lk__list div { display: grid; grid-template-columns: 8cqw 1fr; align-items: center; gap: 2.4cqw; min-height: 14.6cqw; padding: 2cqw 3.4cqw; border-radius: 3cqw; background: var(--grafito); text-align: left; }
+.lk__list div:first-child { background: var(--rojo); }
+.lk__list svg { width: 5.4cqw; height: 5.4cqw; justify-self: center; }
+.lk__list b { display: block; font-size: 4.4cqw; line-height: 1.15; }
+.lk__list small { display: block; font-size: 3.2cqw; color: #b9bcc4; }
+.lk__list div:first-child small { color: #ffd9d6; }
+.lk__pie { margin-top: auto; padding-top: 4cqw; font-size: 3cqw; color: #6f727a; }
+
+/* ------------------------------------------------------------ 1 Instagram */
+.rename { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: clamp(22px, 4vw, 40px); }
+.rename__names { display: grid; gap: 6px; }
+.rename__old { font-size: clamp(20px, 2.4vw, 26px); color: var(--gris-cl); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--rojo); }
+.rename__arrow { color: var(--rojo); font-size: 28px; line-height: 1; }
+.rename__new { font-size: clamp(38px, 6vw, 64px); font-weight: 800; font-stretch: 75%; line-height: 1; letter-spacing: -.01em; }
+.rename__tag { display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin-top: 8px; background: #e6f4ec; color: #166a3a; font-weight: 700; font-size: 15px; padding: 5px 12px; border-radius: 30px; }
+.rename ul { display: grid; gap: 12px; }
+.rename li { display: flex; gap: 12px; align-items: flex-start; font-size: 18px; }
+.rename li .ok { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; margin-top: 1px; }
+.rename li .ok svg { width: 16px; height: 16px; }
+@media (max-width: 760px) { .rename { grid-template-columns: 1fr; } }
+
+.ba { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: clamp(40px, 5vw, 64px); }
+.ba > div { min-width: 0; }
+.tag { display: inline-flex; align-items: center; font-weight: 800; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; padding: 7px 14px; border-radius: 30px; margin-bottom: 14px; }
+.tag--hoy { background: #e4e2db; color: #3a3d45; }
+.tag--prop { background: var(--rojo); color: #fff; }
+.ba__hoy .zoom { border-radius: 10px; overflow: hidden; border: 1px solid var(--linea); background: #fff; }
+.ba__prop { text-align: center; }
+.ba p { margin-top: 12px; color: var(--gris); font-size: 16.5px; }
+@media (max-width: 820px) { .ba { grid-template-columns: 1fr; } .ba__prop { order: -1; } .ba__prop .phone { max-width: 300px; } }
+
+.feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.6vw, 20px); }
+.feed figure { min-width: 0; }
+.feed .zoom { border-radius: 6px; overflow: hidden; box-shadow: 0 18px 34px -24px rgba(0,0,0,.5); }
+.feed img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .4s; }
+.feed .zoom:hover img { transform: scale(1.03); }
+.feed figcaption { margin-top: 9px; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.feed figcaption i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+@media (max-width: 640px) { .feed { grid-template-columns: 1fr 1fr; } .feed figcaption { font-size: 15px; } }
+
+.sl-ig { margin-top: clamp(56px, 7vw, 88px); background: var(--crema); color: var(--sl-tinta); border-radius: 16px; padding: clamp(22px, 4vw, 44px); }
+.sl-ig__head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.sl-ig__head img { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--lino); }
+.sl-ig__head b { display: block; font-family: var(--f-salon); font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1; }
+.sl-ig__head span { color: var(--sepia); font-size: 17px; }
+.sl-ig .feed { grid-template-columns: repeat(4, 1fr); }
+.sl-ig figcaption { font-family: var(--f-salon); font-style: italic; font-weight: 500; font-size: 20px; }
+@media (max-width: 640px) { .sl-ig .feed { grid-template-columns: 1fr 1fr; } }
+
+/* Celebraciones (historia destacada) */
+.cel { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(56px, 7vw, 88px); background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: clamp(22px, 4vw, 48px); }
+.cel .sub { margin-top: 16px; }
+.cel__hl { display: inline-flex; align-items: center; gap: 14px; }
+.cel__hl i { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; padding: 3px; background: conic-gradient(from 30deg, var(--azul), var(--rojo), var(--azul)); flex: none; }
+.cel__hl img { width: 70px; height: 70px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; object-position: 50% 22%; }
+.cel__hl b { display: block; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.cel__hl span { display: block; font-size: 15px; color: var(--gris); }
+.cel__reglas { display: grid; gap: 10px; margin-top: 4px; }
+.cel__reglas li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--papel); }
+.cel__reglas li > .ico { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--azul); color: #fff; }
+.cel__reglas li.feed > .ico { background: var(--negro); }
+.cel__reglas b { display: block; font-size: 19px; line-height: 1.2; }
+.cel__reglas li span { color: var(--gris); font-size: 16.5px; }
+.cel__nota { margin-top: 16px; font-size: 16px; color: var(--gris); }
+.cel__nota b { color: var(--negro); }
+.cel__vis { text-align: center; }
+.cel__vis .phone { max-width: 300px; }
+.story { background: #000; }
+.story > img { width: 100%; height: 100%; object-fit: cover; }
+.story__top { position: absolute; left: 0; right: 0; top: 0; z-index: 6; padding: 12cqw 4cqw 0; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0)); padding-bottom: 6cqw; text-align: left; }
+.story__bars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; }
+.story__bars i { height: .8cqw; border-radius: 1cqw; background: rgba(255,255,255,.45); }
+.story__bars i:first-child { background: #fff; }
+.story__who { display: flex; align-items: center; gap: 2.4cqw; margin-top: 2.6cqw; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, var(--f); font-size: 3.6cqw; font-weight: 600; }
+.story__who img { width: 8cqw; height: 8cqw; border-radius: 50%; border: .4cqw solid #fff; }
+.story__who span { opacity: .8; font-weight: 400; }
+.cel__ej { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 300px; margin: 18px auto 0; }
+.cel__ej .zoom { border-radius: 8px; overflow: hidden; }
+.cel__ej img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+.cel__aviso { margin-top: 10px; font-size: 15px; color: var(--gris); }
+@media (max-width: 860px) { .cel { grid-template-columns: 1fr; } .cel__vis .phone { max-width: 270px; } }
+
+/* ------------------------------------------------------------ 2 Página de enlaces */
+.links { display: grid; grid-template-columns: 1fr 340px; gap: clamp(28px, 6vw, 80px); align-items: center; }
+.links > div { min-width: 0; }
+.flow { counter-reset: f; display: grid; gap: 14px; }
+.flow li { counter-increment: f; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 16px 18px; font-size: 18px; line-height: 1.4; }
+.flow li::before { content: counter(f); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--negro); color: #fff; font-weight: 800; font-size: 21px; }
+.flow b { display: block; font-size: 20px; }
+.flow li span { color: var(--gris); }
+.incluye { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.incluye div { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; }
+.incluye svg { width: 22px; height: 22px; color: var(--rojo); flex: none; }
+.links .nota { margin-top: 18px; font-size: 15.5px; color: var(--gris); }
+@media (max-width: 860px) { .links { grid-template-columns: 1fr; } .links .phone { max-width: 300px; } }
+@media (max-width: 420px) { .incluye { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------ 3 Webs */
+.dos-webs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: clamp(36px, 5vw, 56px); }
+.dos-webs a { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 12px; text-decoration: none; }
+.dos-webs a:first-child { background: var(--negro); color: #fff; border: 1px solid #2c2e35; }
+.dos-webs a:last-child { background: var(--crema); color: var(--sl-tinta); }
+.dos-webs b { display: block; font-size: 21px; line-height: 1.1; }
+.dos-webs a:last-child b { font-family: var(--f-salon); font-weight: 500; font-size: 28px; }
+.dos-webs span { font-size: 15.5px; opacity: .75; }
+.dos-webs img { width: 52px; height: 52px; border-radius: 50%; flex: none; }
+@media (max-width: 640px) { .dos-webs { grid-template-columns: 1fr; } }
+
+.web { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.web + .web { margin-top: clamp(56px, 7vw, 96px); }
+.web--salon { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--crema); color: var(--sl-tinta); border-radius: 16px; padding: clamp(22px, 4vw, 44px); }
+.web--salon .devices { order: 2; }
+.devices { position: relative; padding-right: 90px; padding-bottom: 30px; }
+.browser { border-radius: 10px; overflow: hidden; background: #26282e; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 40px 70px -40px rgba(0,0,0,.6); }
+.browser__bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; }
+.browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #4a4d55; flex: none; }
+.browser__bar span { flex: 1; min-width: 0; margin-left: 6px; background: #15161a; color: #c9cbd1; border-radius: 6px; padding: 4px 10px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.devices .phone { position: absolute; right: 0; bottom: 0; width: 34%; max-width: 200px; border-radius: 30px; padding: 7px; }
+.devices .phone .phone__scr { border-radius: 24px; }
+.web--salon .browser { background: #2a251f; }
+.web--salon .browser__bar span { background: #1d1a16; }
+.web__url { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; padding: 6px 12px; border-radius: 30px; background: var(--rojo); color: #fff; }
+.web--salon .web__url { background: var(--sl-tinta); color: var(--oro-cl); }
+.web h3 { font-size: clamp(30px, 3.6vw, 44px); margin: 14px 0 10px; }
+.web--salon h3 { font-family: var(--f-salon); font-weight: 500; font-stretch: 100%; text-transform: none; font-size: clamp(38px, 4.4vw, 56px); line-height: 1; }
+.web h3 + p { color: #c9cbd1; font-size: 18px; }
+.web--salon h3 + p { color: var(--sepia); font-family: var(--f-salon); font-style: italic; font-size: 23px; line-height: 1.3; }
+.puntos { display: grid; gap: 10px; margin-top: 22px; }
+.puntos li { display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 600; padding: 12px 14px; border-radius: 10px; background: var(--grafito); }
+.puntos svg { width: 22px; height: 22px; color: var(--rojo); flex: none; }
+.web--salon .puntos li { background: #fffdf8; border: 1px solid var(--lino); }
+.web--salon .puntos svg { color: var(--oro); }
+.puntos li.nuevo::after { content: "Nuevo"; margin-left: auto; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--rojo); color: #fff; padding: 3px 8px; border-radius: 4px; }
+@media (max-width: 860px) {
+  .web, .web--salon { grid-template-columns: 1fr; }
+  .web--salon .devices { order: 0; }
+  .devices { padding: 0; }
+  .devices .browser { display: none; }
+  .devices .phone { position: static; width: 100%; max-width: 280px; border-radius: 44px; padding: 10px; }
+  .devices .phone .phone__scr { border-radius: 34px; }
+}
+
+/* ------------------------------------------------------------ Cómo seguimos */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 22px 20px 24px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--negro); color: #fff; font-weight: 800; font-size: 19px; margin-bottom: 14px; }
+.steps li:first-child::before { background: var(--rojo); }
+.steps b { display: block; font-size: 20px; line-height: 1.2; margin-bottom: 6px; }
+.steps span { color: var(--gris); font-size: 16.5px; line-height: 1.45; }
+@media (max-width: 1020px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .steps { grid-template-columns: 1fr; gap: 10px; }
+  .steps li { display: grid; grid-template-columns: 40px 1fr; gap: 0 14px; padding: 16px; }
+  .steps li::before { grid-row: span 2; margin: 0; }
+}
+.need { margin-top: clamp(36px, 5vw, 56px); background: var(--negro); color: #fff; border-radius: 14px; padding: clamp(22px, 4vw, 40px); display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(18px, 4vw, 48px); align-items: start; }
+.need h3 { font-size: clamp(28px, 3.4vw, 40px); }
+.need > div > p { margin-top: 12px; color: #c9cbd1; font-size: 17px; }
+.need ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.need li { display: flex; align-items: center; gap: 12px; background: var(--grafito); border-radius: 8px; padding: 13px 15px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.need li i { width: 24px; height: 24px; border: 2px solid #8b8e97; border-radius: 6px; flex: none; }
+@media (max-width: 860px) { .need { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .need ul { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------ Pie */
+.foot { background: var(--negro); color: #c9cbd1; padding: clamp(40px, 6vw, 64px) 0 40px; }
+.foot__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 32px; border-bottom: 1px solid #2c2e35; }
+.foot__cta p { font-size: 19px; color: #fff; max-width: 36ch; }
+.foot__cta a { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 24px; border-radius: 40px; background: var(--rojo); color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; }
+.foot__cta a:hover { background: var(--rojo-osc); }
+.foot__b { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; font-size: 15px; }
+.foot__b img { height: 44px; width: auto; }
+
+/* ------------------------------------------------------------ Visor */
+.lb { position: fixed; inset: 0; z-index: 100; background: #0b0b0d; color: #fff; display: none; flex-direction: column; }
+.lb.is-on { display: flex; }
+.lb__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; flex: none; }
+.lb__cap { font-size: 17px; font-weight: 700; min-width: 0; }
+.lb__x { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 18px; border-radius: 30px; border: 0; background: #fff; color: var(--negro); font-weight: 700; font-size: 17px; flex: none; }
+.lb__img { position: relative; flex: 1; min-height: 0; }
+.lb__img img { position: absolute; top: 0; left: 12px; width: calc(100% - 24px); height: 100%; object-fit: contain; }
+.lb__nav { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 14px 14px max(16px, env(safe-area-inset-bottom)); flex: none; }
+.lb__nav button { min-height: 48px; padding: 0 18px; border-radius: 30px; border: 1px solid #3a3d45; background: none; color: #fff; font-weight: 700; font-size: 16px; }
+.lb__nav span { min-width: 60px; text-align: center; color: #a9acb4; font-size: 15px; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="bar__brand" href="#inicio">
+      <img src="assets/img/aber-logo.svg" alt="ABER" width="68" height="34">
+      <span>Propuesta de comunicación</span>
+    </a>
+    <nav class="bar__nav" aria-label="Secciones">
+      <a href="#instagram"><b>1</b>Instagram</a>
+      <a href="#enlaces"><b>2</b>Página de enlaces</a>
+      <a href="#webs"><b>3</b>Páginas web</a>
+      <a href="#seguimos">Cómo seguimos</a>
+    </nav>
+  </div>
+  <div class="bar__prog" id="prog"></div>
+</header>
+
+<main>
+  <!-- PORTADA ===================================================== -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <span class="kick">Propuesta 2026</span>
+      <h1 class="tt">Así se vería la nueva comunicación de <em>ABER</em></h1>
+      <p class="hero__lead">Un Instagram renovado, una página con todos los contactos útiles y dos páginas web: una para el gremio y otra para el Salón Lozano.</p>
+
+      <div class="idx">
+        <a href="#instagram">
+          <div class="idx__img"><img src="assets/img/aber-post-1.jpg" alt=""></div>
+          <div class="idx__t"><span class="idx__n">1</span><b>Instagram</b><span>Nuevo nombre y publicaciones</span></div>
+        </a>
+        <a href="#enlaces">
+          <div class="idx__img" style="background:#0b0b0d;display:grid;place-items:center"><img src="assets/img/Instagram-Logo-Aber.png" alt="" style="width:46%;height:auto;border-radius:50%"></div>
+          <div class="idx__t"><span class="idx__n">2</span><b>Página de enlaces</b><span>Contactos y accesos en un solo link</span></div>
+        </a>
+        <a href="#web-aber">
+          <div class="idx__img"><img src="assets/img/propuesta/web-aber-compu.jpg" alt=""></div>
+          <div class="idx__t"><span class="idx__n">3</span><b>Web de ABER</b><span>aber.org.ar</span></div>
+        </a>
+        <a href="#web-salon">
+          <div class="idx__img"><img src="assets/img/propuesta/web-salon-compu.jpg" alt=""></div>
+          <div class="idx__t"><span class="idx__n">4</span><b>Web del Salón Lozano</b><span>Separada de la del gremio</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 INSTAGRAM ===================================================== -->
+  <section class="sec" id="instagram">
+    <div class="wrap">
+      <div class="head">
+        <span class="head__n">1</span>
+        <span class="head__k">Instagram</span>
+        <h2 class="tt">Un nombre más fácil de encontrar</h2>
+      </div>
+      <p class="lead">Proponemos cambiar el nombre de la cuenta. Es la misma cuenta, con los mismos seguidores: solo cambia cómo se llama.</p>
+
+      <div class="rename">
+        <div class="rename__names">
+          <span class="rename__old">@a.b.e.r.tugremio</span>
+          <span class="rename__arrow" aria-hidden="true">↓</span>
+          <span class="rename__new">@abergremio</span>
+          <span class="rename__tag"><span data-i="check"></span>Disponible</span>
+        </div>
+        <ul>
+          <li><span class="ok" data-i="check"></span><span><b>Más corto y sin puntos:</b> se dice y se escribe sin errores.</span></li>
+          <li><span class="ok" data-i="check"></span><span><b>Más fácil de encontrar:</b> aparece al buscar “ABER” o “gremio”.</span></li>
+          <li><span class="ok" data-i="check"></span><span><b>Más claro:</b> dice quiénes somos de un vistazo.</span></li>
+        </ul>
+      </div>
+
+      <div class="ba">
+        <div class="ba__hoy">
+          <span class="tag tag--hoy">Hoy</span>
+          <button class="zoom" data-cap="Perfil actual de Instagram"><img src="assets/img/aber-perfil-actual.jpg" alt="Perfil actual de Instagram de ABER" loading="lazy" width="1332" height="961"></button>
+          <p>El perfil como está hoy.</p>
+        </div>
+        <div class="ba__prop">
+          <span class="tag tag--prop">Así se vería</span>
+          <div class="phone"><div class="phone__scr"><span class="phone__isla"></span>
+            <div class="ig" aria-label="Así se vería el perfil de Instagram @abergremio">
+              <div class="ig__bar">abergremio</div>
+              <div class="ig__top">
+                <div class="ig__av"><img src="assets/img/Instagram-Logo-Aber.png" alt=""></div>
+                <div class="ig__stats"><span><b>9</b>publicaciones</span><span><b>·</b>seguidores</span><span><b>·</b>seguidos</span></div>
+              </div>
+              <div class="ig__bio">
+                <b>ABER · Gremio</b>
+                <span>Agremiación Bonaerense Empleados de Reunión del Hipódromo de La Plata e Interior</span>
+                <a>aber.org.ar/enlaces</a>
+              </div>
+              <div class="ig__btns"><span>Seguir</span><span>Mensaje</span></div>
+              <div class="ig__hl">
+                <div><i><span class="c" data-i="torta"></span></i>Celebraciones</div>
+                <div><i><span class="r" data-i="beneficio"></span></i>Beneficios</div>
+                <div><i><span data-i="farmacia"></span></i>Farmacias</div>
+                <div><i><span class="a" data-i="afiliacion"></span></i>Afiliación</div>
+                <div><i><span data-i="previsional"></span></i>Jubilación</div>
+                <div><i><span data-i="telefono"></span></i>Contacto</div>
+              </div>
+              <div class="ig__tabs"><span data-i="grilla"></span><span data-i="video"></span><span data-i="persona"></span></div>
+              <div class="ig__grid">
+                <img src="assets/img/aber-post-9.jpg" alt=""><img src="assets/img/aber-post-7.jpg" alt=""><img src="assets/img/aber-post-6.jpg" alt="">
+                <img src="assets/img/aber-post-5.jpg" alt=""><img src="assets/img/aber-post-4.jpg" alt=""><img src="assets/img/aber-post-3.jpg" alt="">
+                <img src="assets/img/aber-post-2.jpg" alt=""><img src="assets/img/aber-post-1.jpg" alt=""><img src="assets/img/aber-post-8.jpg" alt="">
+              </div>
+            </div>
+          </div></div>
+          <p>Con el link a la página de enlaces y los círculos con la información útil, incluido “Celebraciones”.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Así se verían las publicaciones</h3>
+      <p class="sub-p">Todas con el mismo estilo, para que se reconozcan al instante. Tocá cualquiera para verla grande.</p>
+      <div class="feed" data-grupo="aber">
+        <figure><button class="zoom" data-cap="Gestión · Reunión con la administración"><img src="assets/img/aber-post-1.jpg" alt="Publicación: primera reunión con la nueva administración del Hipódromo" loading="lazy" width="1080" height="1350"></button><figcaption><i style="background:var(--azul)"></i>Gestión</figcaption></figure>
+        <figure><button class="zoom" data-cap="Comunicado oficial"><img src="assets/img/aber-post-2.jpg" alt="Publicación: comunicado oficial" loading="lazy" width="1080" height="1350"></button><figcaption><i style="background:var(--rojo)"></i>Comunicado oficial</figcaption></figure>
+        <figure><button class="zoom" data-cap="Acuerdos con la administración"><img src="assets/img/aber-post-3.jpg" alt="Publicación: acuerdos con la administración" loading="lazy" width="1080" height="1350"></button><figcaption><i style="background:var(--azul)"></i>Acuerdos</figcaption></figure>
+        <figure><button class="zoom" data-cap="Opinión · Secretario Gremial"><img src="assets/img/aber-post-4.jpg" alt="Publicación: opinión del Secretario Gremial" loading="lazy" width="1080" height="1350"></button><figcaption><i style="background:var(--negro)"></i>Opinión</figcaption></figure>
+        <figure><button class="zoom" data-cap="Agenda · Reunión informativa"><img src="assets/img/aber-post-5.jpg" alt="Publicación: reunión informativa para afiliados" loading="lazy" width="1080" height="1350"></button><figcaption><i style="background:var(--rojo)"></i>Agenda</figcaption></figure>
+        <figure><button class="zoom" data-cap="Prensa · Entrevista"><img src="assets/img/aber-post-6.jpg" alt="Publicación: entrevista en Realpolitik" loading="lazy" width="1080" height="1350"></button><figcaption><i style="background:var(--negro)"></i>Prensa</figcaption></figure>
+        <figure><button class="zoom" data-cap="Información útil · Aguinaldo"><img src="assets/img/aber-post-7.jpg" alt="Publicación: cómo se liquida el aguinaldo" loading="lazy" width="1080" height="1350"></button><figcaption><i style="background:var(--rojo)"></i>Información útil</figcaption></figure>
+        <figure><button class="zoom" data-cap="Comunidad · Día de la Niñez"><img src="assets/img/aber-post-8.jpg" alt="Publicación: Día de la Niñez" loading="lazy" width="1080" height="1350"></button><figcaption><i style="background:var(--azul)"></i>Comunidad</figcaption></figure>
+        <figure><button class="zoom" data-cap="Beneficios · Caja navideña"><img src="assets/img/aber-post-9.jpg" alt="Publicación: caja navideña" loading="lazy" width="1080" height="1350"></button><figcaption><i style="background:var(--azul)"></i>Beneficios</figcaption></figure>
+      </div>
+
+      <div class="cel" id="celebraciones">
+        <div>
+          <div class="cel__hl"><i><img src="assets/img/celebraciones/cumple-1.jpg" alt=""></i><div><b>Celebraciones</b><span>Nueva historia destacada</span></div></div>
+          <h3 class="sub">Los cumpleaños, en una historia destacada</h3>
+          <p class="sub-p">Los saludos de cumpleaños ya no se publican en el feed. Se suben como historia y quedan guardados en la historia destacada <b>CELEBRACIONES</b>, siempre a mano en el perfil.</p>
+          <ul class="cel__reglas">
+            <li><span data-i="torta"></span><div><b>Cumpleaños</b><span>Van a la historia destacada “Celebraciones”.</span></div></li>
+            <li><span data-i="estrella"></span><div><b>Aniversarios</b><span>También a “Celebraciones”, cuando corresponda.</span></div></li>
+            <li class="feed"><span data-i="grilla"></span><div><b>Fallecimientos</b><span>Siguen publicándose en el feed, como hasta ahora.</span></div></li>
+          </ul>
+          <p class="cel__nota"><b>Solo para ABER.</b> El Instagram del Salón Lozano sigue como está.</p>
+        </div>
+        <div class="cel__vis">
+          <div class="phone"><div class="phone__scr story"><span class="phone__isla"></span>
+            <div class="story__top"><div class="story__bars"><i></i><i></i></div><div class="story__who"><img src="assets/img/Instagram-Logo-Aber.png" alt="">abergremio <span>· Celebraciones</span></div></div>
+            <img src="assets/img/celebraciones/cumple-1.jpg" alt="Historia de ejemplo: saludo de cumpleaños" loading="lazy" width="1080" height="1920">
+          </div></div>
+          <div class="cel__ej" data-grupo="cel">
+            <button class="zoom" data-cap="Celebraciones · Ejemplo de cumpleaños 1"><img src="assets/img/celebraciones/cumple-1.jpg" alt="Diseño de ejemplo de saludo de cumpleaños, fondo azul" loading="lazy" width="1080" height="1920"></button>
+            <button class="zoom" data-cap="Celebraciones · Ejemplo de cumpleaños 2"><img src="assets/img/celebraciones/cumple-2.jpg" alt="Diseño de ejemplo de saludo de cumpleaños, fondo rojo" loading="lazy" width="1080" height="1920"></button>
+          </div>
+          <p class="cel__aviso">Diseños de ejemplo, no definitivos. Tocá para verlos grandes.</p>
+        </div>
+      </div>
+
+      <div class="sl-ig">
+        <div class="sl-ig__head">
+          <img src="assets/img/Instagram-Logo-SalonLozano.png" alt="">
+          <div><b>Instagram del Salón Lozano</b><span>Con su propio estilo, distinto del gremio.</span></div>
+        </div>
+        <div class="feed" data-grupo="salon">
+          <figure><button class="zoom" data-cap="Salón Lozano · Salón Primavera"><img src="assets/img/salon-post-1.jpg" alt="Publicación: conocé el Salón Primavera" loading="lazy" width="1080" height="1350"></button><figcaption>Salón Primavera</figcaption></figure>
+          <figure><button class="zoom" data-cap="Salón Lozano · Celebraciones"><img src="assets/img/salon-post-2.jpg" alt="Publicación: brindis en el salón" loading="lazy" width="1080" height="1350"></button><figcaption>Celebraciones</figcaption></figure>
+          <figure><button class="zoom" data-cap="Salón Lozano · 15 años"><img src="assets/img/salon-post-3.jpg" alt="Publicación: fiesta de 15 años" loading="lazy" width="1080" height="1350"></button><figcaption>15 años</figcaption></figure>
+          <figure><button class="zoom" data-cap="Salón Lozano · La pista"><img src="assets/img/salon-post-4.jpg" alt="Publicación: la pista del salón" loading="lazy" width="1080" height="1080"></button><figcaption>La pista</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="next"><a href="#enlaces">Siguiente: Página de enlaces <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+
+  <!-- 2 PÁGINA DE ENLACES ===================================================== -->
+  <section class="sec sec--blanco" id="enlaces">
+    <div class="wrap">
+      <div class="head">
+        <span class="head__n">2</span>
+        <span class="head__k">Página de enlaces</span>
+        <h2 class="tt">Un solo link con todo lo importante</h2>
+      </div>
+      <p class="lead">En el perfil de Instagram va a haber un único enlace. Lleva a una página propia de ABER con los contactos y los accesos que más se usan.</p>
+
+      <div class="links">
+        <div>
+          <ol class="flow">
+            <li><div><b>Tocan el enlace del perfil</b><span>En Instagram, debajo del nombre.</span></div></li>
+            <li><div><b>Se abre la página de ABER</b><span>Con el horario de atención y la dirección a la vista.</span></div></li>
+            <li><div><b>Eligen a dónde ir</b><span>La web, un teléfono, las farmacias o el camping.</span></div></li>
+          </ol>
+          <div class="incluye">
+            <div><span data-i="web"></span>Web del gremio</div>
+            <div><span data-i="whatsapp"></span>Consultas frecuentes</div>
+            <div><span data-i="telefono"></span>Coseguro</div>
+            <div><span data-i="calendario"></span>Calendario hípico</div>
+            <div><span data-i="farmacia"></span>Farmacias de turno</div>
+            <div><span data-i="pin"></span>Cómo llegar al camping</div>
+          </div>
+          <p class="nota">Cada contacto puede ser por WhatsApp o por llamada, según corresponda.</p>
+        </div>
+
+        <div class="phone"><div class="phone__scr"><span class="phone__isla"></span>
+          <div class="lk" aria-label="Así se vería la página de enlaces de ABER">
+            <div class="lk__av"><img src="assets/img/Instagram-Logo-Aber.png" alt=""></div>
+            <h3>ABER</h3>
+            <p>Agremiación Bonaerense Empleados de Reunión</p>
+            <div class="lk__info">
+              <div><span data-i="pin"></span><span>Sede: Calle 11 Nº 676, La Plata</span></div>
+              <div><span data-i="reloj"></span><span>Atención: lunes a viernes, <i>horario a confirmar</i></span></div>
+            </div>
+            <div class="lk__list">
+              <div><span data-i="web"></span><span><b>Web del gremio</b><small>aber.org.ar</small></span></div>
+              <div><span data-i="whatsapp"></span><span><b>Consultas frecuentes</b><small>WhatsApp</small></span></div>
+              <div><span data-i="telefono"></span><span><b>Coseguro</b><small>Teléfono</small></span></div>
+              <div><span data-i="calendario"></span><span><b>Calendario hípico</b><small>Próximas reuniones</small></span></div>
+              <div><span data-i="farmacia"></span><span><b>Farmacias de turno</b><small>Hoy y por zona</small></span></div>
+              <div><span data-i="carpa"></span><span><b>Camping</b><small>Cómo llegar</small></span></div>
+            </div>
+            <div class="lk__pie">@abergremio</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="next"><a href="#webs">Siguiente: Páginas web <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+
+  <!-- 3 WEBS ===================================================== -->
+  <section class="sec sec--negro" id="webs">
+    <div class="wrap">
+      <div class="head">
+        <span class="head__n">3</span>
+        <span class="head__k">Páginas web</span>
+        <h2 class="tt">Dos páginas web, cada una con lo suyo</h2>
+      </div>
+      <p class="lead">Una para el gremio y otra para el Salón Lozano. Son separadas: cada una tiene su dirección y su estilo.</p>
+
+      <div class="dos-webs">
+        <a href="#web-aber"><img src="assets/img/Instagram-Logo-Aber.png" alt=""><span><b>Web de ABER</b><span>Para afiliados · aber.org.ar</span></span></a>
+        <a href="#web-salon"><img src="assets/img/Instagram-Logo-SalonLozano.png" alt=""><span><b>Web del Salón Lozano</b><span>Para quien quiere hacer un evento</span></span></a>
+      </div>
+
+      <div class="web" id="web-aber">
+        <div class="devices">
+          <button class="zoom browser" data-cap="Web de ABER en computadora">
+            <div class="browser__bar"><i></i><i></i><i></i><span>aber.org.ar</span></div>
+            <img src="assets/img/propuesta/web-aber-compu.jpg" alt="Web de ABER en computadora" loading="lazy" width="1600" height="1000">
+          </button>
+          <button class="zoom phone" data-cap="Web de ABER en el celular"><span class="phone__scr phone__scr--shot"><img src="assets/img/propuesta/web-aber-cel.jpg" alt="Web de ABER en el celular" loading="lazy" width="720" height="1226"></span></button>
+        </div>
+        <div>
+          <span class="web__url"><span data-i="web"></span>aber.org.ar</span>
+          <h3 class="tt">Web del gremio</h3>
+          <p>Pensada primero para el celular, para resolver consultas sin llamar ni ir a la sede.</p>
+          <ul class="puntos">
+            <li><span data-i="documento"></span>Noticias y comunicados</li>
+            <li><span data-i="farmacia"></span>Farmacias de turno</li>
+            <li class="nuevo"><span data-i="calendario"></span>Calendario hípico</li>
+            <li><span data-i="afiliacion"></span>Afiliación y beneficios</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="web web--salon" id="web-salon">
+        <div class="devices">
+          <button class="zoom browser" data-cap="Web del Salón Lozano en computadora">
+            <div class="browser__bar"><i></i><i></i><i></i><span>salonlozano.com.ar</span></div>
+            <img src="assets/img/propuesta/web-salon-compu.jpg" alt="Web del Salón Lozano en computadora" loading="lazy" width="1600" height="1000">
+          </button>
+          <button class="zoom phone" data-cap="Web del Salón Lozano en el celular"><span class="phone__scr phone__scr--shot"><img src="assets/img/propuesta/web-salon-cel.jpg" alt="Web del Salón Lozano en el celular" loading="lazy" width="720" height="1226"></span></button>
+        </div>
+        <div>
+          <span class="web__url"><span data-i="web"></span>salonlozano.com.ar</span>
+          <h3 class="tt">Web del Salón Lozano</h3>
+          <p>Elegante y propia, para mostrar los salones y conseguir más eventos.</p>
+          <ul class="puntos">
+            <li><span data-i="estrella"></span>Salones Colonial y Primavera</li>
+            <li><span data-i="foto"></span>Fotos de eventos</li>
+            <li><span data-i="whatsapp"></span>Consultas por WhatsApp</li>
+            <li><span data-i="pin"></span>Cómo llegar</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="next"><a href="#seguimos">Siguiente: Cómo seguimos <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+
+  <!-- CÓMO SEGUIMOS ===================================================== -->
+  <section class="sec" id="seguimos">
+    <div class="wrap">
+      <div class="head" style="grid-template-columns:1fr">
+        <span class="head__k">Próximos pasos</span>
+        <h2 class="tt">Cómo seguimos</h2>
+      </div>
+      <p class="lead">Un orden sugerido, de a una etapa por vez.</p>
+      <ol class="steps">
+        <li><b>Instagram</b><span>Cambio a @abergremio, nuevas publicaciones y la destacada “Celebraciones”.</span></li>
+        <li><b>Página de enlaces</b><span>Contactos, horario y accesos en un solo link.</span></li>
+        <li><b>Web de ABER</b><span>aber.org.ar con farmacias y calendario hípico.</span></li>
+        <li><b>Salón Lozano</b><span>Su web y su Instagram.</span></li>
+      </ol>
+
+      <div class="need">
+        <div>
+          <h3 class="tt">Lo que necesitamos de ustedes</h3>
+          <p>Con estos datos podemos completar todo.</p>
+        </div>
+        <ul>
+          <li><i aria-hidden="true"></i>Teléfonos de contacto y cuáles tienen WhatsApp</li>
+          <li><i aria-hidden="true"></i>Horario de atención</li>
+          <li><i aria-hidden="true"></i>Dirección exacta del camping</li>
+          <li><i aria-hidden="true"></i>Fechas del calendario hípico</li>
+          <li><i aria-hidden="true"></i>Listado de cumpleaños para los saludos</li>
+          <li><i aria-hidden="true"></i>Requisitos para afiliarse</li>
+          <li><i aria-hidden="true"></i>Integrantes de la Comisión Directiva</li>
+          <li><i aria-hidden="true"></i>Capacidad de cada salón</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__cta">
+      <p>¿Quieren ver cada pieza en detalle?</p>
+      <a href="detalle.html">Ver la propuesta completa <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="foot__b">
+      <img src="assets/img/aber-logo.svg" alt="ABER" width="90" height="44">
+      <span>Documento de trabajo · Propuesta 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <div class="lb__top"><span class="lb__cap" id="lb-cap"></span><button class="lb__x" id="lb-x" type="button">Cerrar <span aria-hidden="true">✕</span></button></div>
+  <div class="lb__img" id="lb-img"></div>
+  <div class="lb__nav" id="lb-nav"><button type="button" id="lb-ant">← Anterior</button><span id="lb-n"></span><button type="button" id="lb-sig">Siguiente →</button></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var ICONS = {
+    check: '<path d="m5 12 4.5 4.5L19 7"/>',
+    farmacia: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 8v8M8 12h8"/>',
+    afiliacion: '<circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.9 3.1-6 7-6s7 2.1 7 6M19 8v6M16 11h6"/>',
+    previsional: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
+    beneficio: '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8" r="1.4"/>',
+    telefono: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    whatsapp: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2.2 2.3 4.4 5 5l1.2-1.3-1.8-.9-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-.9-1.8z"/>',
+    web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+    calendario: '<rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2"/>',
+    pin: '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    carpa: '<path d="M12 4 3 20h18L12 4z"/><path d="M12 4v16M9 20l3-6 3 6"/>',
+    documento: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    estrella: '<path d="m12 3 2.7 5.6 6.2.9-4.5 4.4 1 6.1L12 17.1 6.6 20l1-6.1-4.5-4.4 6.2-.9z"/>',
+    foto: '<rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/>',
+    grilla: '<rect x="4" y="4" width="16" height="16"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>',
+    video: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+    persona: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10.5" r="2.5"/><path d="M8 17c.6-2 2.1-3 4-3s3.4 1 4 3"/>',
+    torta: '<path d="M4 20h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 15.5c1.3 1 2.7 1 4 0s2.7-1 4 0 2.7 1 4 0 2.7-1 4 0M12 11V8M12 5.5c-.8-.8-.8-1.7 0-2.5.8.8.8 1.7 0 2.5z"/>'
+  };
+  document.querySelectorAll("[data-i]").forEach(function (el) {
+    el.outerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[el.getAttribute("data-i")] || "") + "</svg>";
+  });
+
+  /* Visor: dentro de un grupo de posteos se puede pasar de uno a otro */
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap"),
+      lbX = document.getElementById("lb-x"), lbNav = document.getElementById("lb-nav"), lbN = document.getElementById("lb-n"),
+      lista = [], pos = 0, origen = null;
+  function mostrar() {
+    var b = lista[pos], img = b.querySelector("img");
+    lbImg.innerHTML = '<img src="' + img.getAttribute("src") + '" alt="' + (img.getAttribute("alt") || "") + '">';
+    lbCap.textContent = b.getAttribute("data-cap") || "";
+    lbNav.style.visibility = lista.length > 1 ? "visible" : "hidden";
+    lbN.textContent = (pos + 1) + " / " + lista.length;
+  }
+  function abrir(btn) {
+    var grupo = btn.closest("[data-grupo]");
+    lista = grupo ? Array.prototype.slice.call(grupo.querySelectorAll(".zoom")) : [btn];
+    pos = Math.max(0, lista.indexOf(btn)); origen = btn;
+    mostrar(); lb.classList.add("is-on"); document.body.style.overflow = "hidden"; lbX.focus();
+  }
+  function cerrar() { lb.classList.remove("is-on"); document.body.style.overflow = ""; lbImg.innerHTML = ""; if (origen) origen.focus(); }
+  function mover(d) { pos = (pos + d + lista.length) % lista.length; mostrar(); }
+  document.querySelectorAll(".zoom").forEach(function (b) {
+    b.setAttribute("type", "button");
+    b.setAttribute("aria-label", "Ampliar: " + (b.getAttribute("data-cap") || "imagen"));
+    b.addEventListener("click", function () { abrir(b); });
+  });
+  lbX.addEventListener("click", cerrar);
+  document.getElementById("lb-ant").addEventListener("click", function () { mover(-1); });
+  document.getElementById("lb-sig").addEventListener("click", function () { mover(1); });
+  lbImg.addEventListener("click", function (e) { if (e.target === lbImg) cerrar(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("is-on")) return;
+    if (e.key === "Escape") cerrar();
+    if (e.key === "ArrowLeft") mover(-1);
+    if (e.key === "ArrowRight") mover(1);
+  });
+  var x0 = null;
+  lbImg.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lbImg.addEventListener("touchend", function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50 && lista.length > 1) mover(dx < 0 ? 1 : -1); x0 = null; });
+
+  /* Progreso y sección activa */
+  var prog = document.getElementById("prog");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".bar__nav a"));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    var y = window.scrollY + 120, on = -1;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) on = i; });
+    links.forEach(function (a, i) { a.classList.toggle("is-on", i === on); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+})();
+</script>
+</body>
+</html>
